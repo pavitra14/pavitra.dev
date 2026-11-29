@@ -1,0 +1,15 @@
+# Product
+
+**Surface:** pavitra.dev — personal site and blog of Pavitra Behre, Software Development Engineer at Amazon (Bengaluru, India).
+
+**Purpose:** a place to read Pavitra's writing and to find the things he has built. Two modes: Read (blog posts, the main job) and Persuade-lite (the Apps page, which sends visitors to Engram and DiskTidy).
+
+**Audience:** engineers and curious readers arriving from search, shared links or the apps' own sites; people deciding whether to try Engram (Android) or DiskTidy (macOS).
+
+**Tone:** editorial, plain-spoken, first person, a little dry. Confessional posts, honest about limits (beta, no signed download yet).
+
+**Truths that must not be invented:** Engram — free, local-first second brain, Android 7+, beta 0.7.0 beta 2, engrm.app, GitHub releases. DiskTidy — free, open-source macOS 15+ menu bar app, build from source (no signed download yet), pavitra14.github.io/DiskTidy. No invented stats, reviews or logos.
+
+**Direction (chosen with the owner):** Editorial. Warm paper and ink, a serif for display and prose, a clean sans for UI, one vermilion accent. No snowfall, blurred blobs, tilted grid or avatar tilt.
+
+**Anti-references:** gradient headings, glow cards, glassmorphism, uppercase tracked labels, emoji as icons.

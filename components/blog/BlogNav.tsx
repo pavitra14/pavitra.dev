@@ -2,49 +2,33 @@ import { Link } from '@/components/ui';
 
 interface BlogNavProps {
   next?: { path: string; title: string };
-  nextLabel?: string;
   prev?: { path: string; title: string };
-  prevLabel?: string;
 }
 
-const NavLabel = ({ label }: { label?: string }) => {
-  if (label) {
-    return <span className="tracking-wide text-gray-500 dark:text-gray-400">{label}</span>;
-  }
-
-  return null;
-};
-
-const PostNav = (props: BlogNavProps) => {
-  const { next, nextLabel = 'Next post', prev, prevLabel = 'Previous post' } = props;
-
-  if (!prev && !next) {
-    return null;
-  }
+const PostNav = ({ next, prev }: BlogNavProps) => {
+  if (!prev && !next) return null;
 
   return (
-    <div className="flex flex-col gap-2 py-4 md:flex-row md:justify-between md:gap-12 xl:py-8">
-      {prev && prev.path ? (
-        <div className="flex flex-col gap-1">
-          <NavLabel label={`←  ${prevLabel}`} />
-
-          <Link href={`/${prev.path}`}>
-            <div data-umami-event="post-nav-prev">{prev.title}</div>
+    <nav aria-label="More posts" className="grid gap-8 py-10 md:grid-cols-2">
+      {prev?.path ? (
+        <div>
+          <p className="text-muted text-sm">Previous post</p>
+          <Link href={`/${prev.path}`} className="font-display hover:text-accent mt-1 block text-xl leading-snug">
+            <span data-umami-event="post-nav-prev">{prev.title}</span>
           </Link>
         </div>
       ) : (
         <div />
       )}
-      {next && next.path && (
-        <div className="flex flex-col items-end gap-1 text-right">
-          <NavLabel label={`${nextLabel}  →`} />
-
-          <Link href={`/${next.path}`}>
-            <div data-umami-event="post-nav-next">{next.title}</div>
+      {next?.path && (
+        <div className="md:text-right">
+          <p className="text-muted text-sm">Next post</p>
+          <Link href={`/${next.path}`} className="font-display hover:text-accent mt-1 block text-xl leading-snug">
+            <span data-umami-event="post-nav-next">{next.title}</span>
           </Link>
         </div>
       )}
-    </div>
+    </nav>
   );
 };
 

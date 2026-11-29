@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { clsx } from 'clsx';
-import { ChevronRight } from 'lucide-react';
 
 import { Link } from '@/components/ui';
 
@@ -55,26 +54,23 @@ const TableOfContents = (props: TableOfContentsProps) => {
   }, [toc]);
 
   return (
-    <details className={clsx('space-y-4 [&_.chevron-right]:open:rotate-90', className)} open>
-      <summary className="flex cursor-pointer items-center gap-1 marker:content-none">
-        <ChevronRight size={20} strokeWidth={1.5} className="chevron-right rotate-0 transition-transform" />
-        <span className="text-lg font-medium">Table of Contents</span>
-      </summary>
-
-      <ul className="flex flex-col space-y-2">
+    <nav aria-label="Table of contents">
+      <p className="text-muted mb-3 text-sm">On this page</p>
+      <ul className="border-rule flex flex-col border-l text-sm">
         {toc.map(({ value, depth, url }) => (
           <li
             key={url}
-            className={clsx('text-gray-500 dark:text-gray-400', {
-              'text-gray-200 dark:text-primary-600': activeId === url,
+            className={clsx('-ml-px border-l py-1.5 leading-snug transition-colors duration-150', {
+              'text-muted hover:text-ink border-transparent': activeId !== url,
+              'text-accent border-accent': activeId === url,
             })}
-            style={{ paddingLeft: (depth - 2) * 16 }}
+            style={{ paddingLeft: 12 + (depth - 2) * 12 }}
           >
             <Link href={url}>{value}</Link>
           </li>
         ))}
       </ul>
-    </details>
+    </nav>
   );
 };
 

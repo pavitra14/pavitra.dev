@@ -2,11 +2,9 @@ import { ReactNode } from 'react';
 import { CoreContent } from 'pliny/utils/contentlayer.js';
 import type { Blog, Authors } from 'contentlayer/generated';
 
-import { StatsType } from '@prisma/client';
-
 import siteMetadata from '@/data/siteMetadata';
 import { BlogTags, BlogMeta, BlogNav, TableOfContents } from '@/components/blog';
-import { Comments, PageTitle, SectionContainer, ScrollTopAndComment } from '@/components/ui';
+import { Comments, PageTitle, ScrollTopAndComment } from '@/components/ui';
 
 interface LayoutProps {
   content: CoreContent<Blog>;
@@ -21,54 +19,42 @@ export default function PostLayout(props: LayoutProps) {
   const { slug, toc, date, title, tags, readingTime, type } = content;
 
   return (
-    <SectionContainer>
+    <>
       <ScrollTopAndComment />
 
       <article>
-        {/*START: Header*/}
-        <header>
-          <div className="dark:border-gray space-y-1 border-b border-gray-200 pb-10">
-            <div className="space-y-6">
-              <PageTitle>{title}</PageTitle>
-              <BlogTags tags={tags} />
-              <dl>
-                <div>
-                  <dt className="sr-only">Published on</dt>
-                  <BlogMeta date={date} slug={slug} readingTime={readingTime} />
-                </div>
-              </dl>
-            </div>
+        <header className="border-rule max-w-3xl border-b pb-10">
+          <PageTitle>{title}</PageTitle>
+          <div className="mt-6">
+            <BlogMeta date={date} slug={slug} readingTime={readingTime} />
+          </div>
+          <div className="mt-4">
+            <BlogTags tags={tags} />
           </div>
         </header>
-        {/*END: Header*/}
 
-        {/*START: Content*/}
-        <main className="grid grid-cols-1 gap-12 pt-8 lg:grid-cols-12 lg:pt-10">
-          <div className="divide-y divide-gray-200 lg:col-span-8 xl:col-span-9 dark:divide-gray-700">
-            <div className="prose dark:prose-dark lg:prose-lg max-w-none lg:pb-8">{children}</div>
+        <div className="grid grid-cols-1 gap-12 pt-10 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-8">
+            <div className="prose">{children}</div>
           </div>
 
-          <div className="hidden lg:col-span-4 lg:block xl:col-span-3">
-            <div className="space-y-4 divide-y divide-gray-200 lg:sticky lg:top-16 dark:divide-gray-700">
+          <aside className="hidden lg:col-span-4 lg:block xl:col-span-3 xl:col-start-10">
+            <div className="lg:sticky lg:top-10">
               <TableOfContents toc={toc} />
-              {/* <Reactions className="pt-6" type={type.toLowerCase() as StatsType} slug={slug} /> */}
             </div>
-          </div>
-        </main>
-        {/*END: Content*/}
+          </aside>
+        </div>
 
-        {/*START: Footer*/}
-        <footer>
+        <footer className="border-rule mt-16 border-t">
           <BlogNav next={next} prev={prev} />
 
           {siteMetadata.comments && (
-            <div className="pt-6 pb-6 text-center text-gray-700 dark:text-gray-300" id="comment">
+            <div className="pt-6 pb-6" id="comment">
               <Comments />
             </div>
           )}
         </footer>
-        {/*END: Footer*/}
       </article>
-    </SectionContainer>
+    </>
   );
 }

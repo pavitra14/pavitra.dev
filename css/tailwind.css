@@ -1,5 +1,83 @@
+/* Hallmark v2.0.0 · theme: custom (editorial paper, ink, vermilion) · genre: editorial · posture: restrained · surface: absolute · nav: wordmark left, links right · footer: one rule, copyright and links · hero: left-aligned headline beside a portrait · job: read the blog, try the apps */
+/* critique: type and one accent carry the page; cards are plain bordered surfaces; no decoration layers */
 @import 'tailwindcss';
 @config '../tailwind.config.js';
+
+:root {
+  --paper: #f6f2e9;
+  --surface: #fbf9f3;
+  --ink: #1b1812;
+  --muted: #625b4e;
+  --rule: #dcd5c4;
+  --accent: #b23a17;
+  --accent-ink: #ffffff;
+  --code-bg: #1c1a16;
+  --code-ink: #ece6d6;
+  --code-inline-bg: #ebe5d5;
+  --font-display: var(--font-newsreader), 'Iowan Old Style', Georgia, serif;
+  --font-ui: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #15130f;
+  --surface: #1c1a15;
+  --ink: #ece6d6;
+  --muted: #a89f8c;
+  --rule: #2f2b23;
+  --accent: #f0875c;
+  --accent-ink: #15130f;
+  --code-bg: #0f0d0a;
+  --code-inline-bg: #26231c;
+  color-scheme: dark;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Link that draws its underline on hover */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+.link-draw:hover {
+  background-size: 100% 1px;
+}
 
 .task-list-item::before {
   @apply hidden;
@@ -10,7 +88,9 @@
 }
 
 .footnotes {
-  @apply mt-12 border-t border-gray-200 pt-8 dark:border-gray-700;
+  margin-top: 3rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 2rem;
 }
 
 .data-footnote-backref {
@@ -21,16 +101,6 @@
   @apply my-5;
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-/* https://stackoverflow.com/questions/61083813/how-to-avoid-internal-autofill-selected-style-to-be-applied */
 input:-webkit-autofill,
 input:-webkit-autofill:focus {
   transition:
@@ -58,56 +128,102 @@ input:-webkit-autofill:focus {
   vertical-align: middle;
 }
 
-/* START: CSS popular tags */
-.popular-tags .javascript {
-  @apply bg-amber-400;
-}
-
-.popular-tags .typescript {
-  @apply bg-blue-500;
-}
-
-.popular-tags .nestjs {
-  @apply bg-rose-500;
-}
-
-.popular-tags .react {
-  @apply bg-sky-500;
-}
-
-.popular-tags .devops {
-  @apply bg-sky-600;
-}
-
-.popular-tags .database {
-  @apply bg-green-900;
-}
-/* END: CSS popular tags */
-
-/* START: CSS Prose */
+/* ---------- Prose (blog posts) ---------- */
 .prose {
-  font-size: 18px;
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--accent);
+  --tw-prose-pre-code: var(--code-ink);
+  --tw-prose-pre-bg: var(--code-bg);
+  --tw-prose-th-borders: var(--rule);
+  --tw-prose-td-borders: var(--rule);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  scroll-margin-top: 6rem;
 }
 
 .prose h2 {
-  font-size: 28px;
-  margin: 0 0 12px 0;
+  font-size: 1.875rem;
+  margin: 2.5em 0 0.6em;
 }
 
 .prose h3 {
-  font-size: 24px;
+  font-size: 1.5rem;
+}
+
+.prose a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.prose a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .prose img {
-  margin: 0 auto;
-  border-radius: 12px;
+  margin: 2rem auto;
+  border-radius: 6px;
 }
 
 .prose blockquote {
-  background: #ebebeb;
+  background: transparent;
+  font-style: normal;
+  border-left-width: 2px;
 }
 
-.dark .dark\:prose-dark blockquote {
-  background: #5c6370;
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
 }
-/* END: CSS Prose */
+
+.prose :not(pre) > code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85em;
+  font-weight: 500;
+  background: var(--code-inline-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
+.prose pre {
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.prose table {
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+}

@@ -18,7 +18,7 @@
 
 /* Code block styles */
 .code-highlight {
-  background-color: #24283b;
+  background-color: var(--code-bg);
   @apply float-left min-w-full;
 }
 

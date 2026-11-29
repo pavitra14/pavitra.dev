@@ -10,13 +10,11 @@ import { sortPosts, coreContent, allCoreContent } from 'pliny/utils/contentlayer
 
 import { components } from '@/components/ui';
 import siteMetadata from '@/data/siteMetadata';
-import { PostSimple, PostLayout, PostBanner } from 'layouts';
+import { PostLayout } from 'layouts';
 
 const defaultLayout = 'PostLayout';
 const layouts = {
-  PostSimple,
   PostLayout,
-  PostBanner,
 };
 
 export async function generateMetadata(props: { params: Promise<{ slug: string[] }> }): Promise<Metadata | undefined> {

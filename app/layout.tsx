@@ -1,27 +1,30 @@
 import 'css/tailwind.css';
 import 'css/twemoji.css';
-import 'pliny/search/algolia.css';
-import 'react-medium-image-zoom/dist/styles.css';
 import 'remark-github-blockquote-alert/alert.css';
 
 import { Metadata } from 'next';
-import { Outfit } from 'next/font/google';
-import { SearchProvider, SearchConfig } from 'pliny/search/index.js';
+import { Newsreader, Hanken_Grotesk } from 'next/font/google';
 // import { Analytics, AnalyticsConfig } from 'pliny/analytics/index.js';
 
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import siteMetadata from '@/data/siteMetadata';
-import { SectionContainer, TiltedGridBackground } from '@/components/ui';
+import { SectionContainer } from '@/components/ui';
 
 import { ThemeProviders } from './theme-providers';
 import { UmamiAnalytics } from '@/components/analytics/umami';
 
-const FONT_OUTFIT = Outfit({
+const FONT_NEWSREADER = Newsreader({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-outfit',
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
+});
+
+const FONT_HANKEN = Hanken_Grotesk({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-hanken',
 });
 
 export const metadata: Metadata = {
@@ -68,40 +71,36 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const basePath = process.env.BASE_PATH || '';
 
   return (
-    <html lang={siteMetadata.language} className={`${FONT_OUTFIT.variable} scroll-smooth`} suppressHydrationWarning>
+    <html
+      lang={siteMetadata.language}
+      className={`${FONT_NEWSREADER.variable} ${FONT_HANKEN.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
       <link rel="apple-touch-icon" sizes="76x76" href={`${basePath}/static/favicons/apple-touch-icon.png`} />
       <link rel="icon" type="image/png" sizes="32x32" href="/static/favicons/dev.png" />
       <link rel="icon" type="image/png" sizes="16x16" href="/static/favicons/dev.png" />
       <link rel="manifest" href={`${basePath}/static/favicons/site.webmanifest`} />
       <link rel="mask-icon" href={`${basePath}/static/favicons/safari-pinned-tab.svg`} color="#5bbad5" />
       <meta name="msapplication-TileColor" content="#000000" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f2e9" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15130f" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="dark:bg-dark bg-white pl-[calc(100vw-100%)] text-black antialiased dark:text-white">
-        {/* Soft background glow blobs */}
-        <div className="pointer-events-none fixed inset-0 z-[-2]">
-          <div className="animate-blob absolute top-0 left-1/4 h-96 w-96 rounded-full bg-blue-500/10 opacity-70 mix-blend-multiply blur-[100px] filter dark:bg-blue-600/20 dark:mix-blend-screen"></div>
-          <div
-            className="animate-blob absolute top-0 right-1/4 h-96 w-96 rounded-full bg-purple-500/10 opacity-70 mix-blend-multiply blur-[100px] filter dark:bg-purple-600/20 dark:mix-blend-screen"
-            style={{ animationDelay: '2s' }}
-          ></div>
-          <div
-            className="animate-blob absolute -bottom-32 left-1/2 h-96 w-96 rounded-full bg-pink-500/10 opacity-70 mix-blend-multiply blur-[100px] filter dark:bg-pink-600/20 dark:mix-blend-screen"
-            style={{ animationDelay: '4s' }}
-          ></div>
-        </div>
-        <TiltedGridBackground className="inset-x-0 top-0 z-[-1] h-[60vh]" />
-
+      <body className="bg-paper text-ink antialiased">
         <ThemeProviders>
           {/* <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} /> */}
           <UmamiAnalytics websiteId={siteMetadata.analytics?.umamiAnalytics?.umamiWebsiteId} />
           <SectionContainer>
-            <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-              <Header />
-              <main className="mt-20 mb-auto">{children}</main>
-              <Footer />
-            </SearchProvider>
+            <a
+              href="#main"
+              className="bg-accent text-accent-ink sr-only z-80 rounded px-3 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+            >
+              Skip to content
+            </a>
+            <Header />
+            <main id="main" className="mt-12 mb-auto md:mt-16">
+              {children}
+            </main>
+            <Footer />
           </SectionContainer>
         </ThemeProviders>
       </body>

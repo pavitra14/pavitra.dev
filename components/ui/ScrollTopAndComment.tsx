@@ -15,9 +15,8 @@ const ScrollButton = (props: ScrollButtonProps) => {
       aria-label={ariaLabel}
       onClick={onClick}
       className={clsx([
-        'rounded-lg p-2 transition-all',
-        'hover:bg-gray-100 dark:hover:bg-gray-800',
-        'ring-1 ring-inset ring-zinc-900/20 dark:ring-white/20',
+        'bg-surface border-rule text-muted hover:text-ink flex h-11 w-11 items-center justify-center rounded-full border',
+        'transition-colors duration-150',
       ])}
     >
       <Icon className="h-5 w-5" />
@@ -34,7 +33,7 @@ const ScrollTopAndComment = () => {
       else setShow(false);
     };
 
-    window.addEventListener('scroll', handleWindowScroll);
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleWindowScroll);
   }, []);
 
@@ -47,7 +46,7 @@ const ScrollTopAndComment = () => {
   };
 
   return (
-    <div className={`fixed bottom-8 right-8 hidden flex-col gap-3 ${show ? 'md:flex' : 'md:hidden'}`}>
+    <div className={`fixed right-8 bottom-8 hidden flex-col gap-3 ${show ? 'md:flex' : 'md:hidden'}`}>
       {siteMetadata.comments?.provider && (
         <ScrollButton icon={MessageSquareText} ariaLabel="Scroll To Comment" onClick={handleScrollToComment} />
       )}
