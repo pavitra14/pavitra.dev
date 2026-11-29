@@ -1,6 +1,6 @@
 import { genPageMetadata } from 'app/seo';
 
-import apps from '@/data/appsData';
+import { getApps } from '@/data/appsData';
 import AppCard from '@/components/apps/AppCard';
 
 export const metadata = genPageMetadata({
@@ -9,7 +9,12 @@ export const metadata = genPageMetadata({
     'Apps built by Pavitra Behre: Engram, a local-first second brain for Android, and DiskTidy, a disk cleanup menu bar app for Mac.',
 });
 
-export default function AppsPage() {
+// Re-render on the server at most once an hour so Engram's version stays current.
+export const revalidate = 3600;
+
+export default async function AppsPage() {
+  const apps = await getApps();
+
   return (
     <div>
       <header className="max-w-3xl">

@@ -18,6 +18,8 @@ export interface AppEntry {
   tagline: string;
   platform: string;
   status: string;
+  /** GitHub repo (owner/name) whose latest release supplies the live version and download link. */
+  releaseRepo?: string;
   price: string;
   overview: string;
   highlights: string[];
@@ -32,7 +34,9 @@ const apps: AppEntry[] = [
     name: 'Engram',
     tagline: 'A second brain that stays on your phone.',
     platform: 'Android 7+',
-    status: 'Beta (0.7.0 beta 2)',
+    // No version is written here: the Apps page reads the latest GitHub release.
+    status: 'Beta',
+    releaseRepo: 'pavitra14/engram',
     price: 'Free',
     overview:
       'Catch a thought in one step by sharing, talking or typing. Engram links related notes into groups named from your own words, brings an older thought back each day, and keeps everything on the device: no account, no ads, no analytics.',
@@ -102,3 +106,24 @@ const apps: AppEntry[] = [
 ];
 
 export default apps;
+
+/**
+ * Apps with live release data filled in: the status shows the newest published
+ * version and the download link points at that release. If GitHub can't be read,
+ * the card keeps its plain status and the generic releases link.
+ */
+export async function getApps(): Promise<AppEntry[]> {
+  const { getLatestRelease } = await import('@/utils/release');
+  return Promise.all(
+    apps.map(async (app) => {
+      if (!app.releaseRepo) return app;
+      const release = await getLatestRelease(app.releaseRepo);
+      if (!release) return app;
+      return {
+        ...app,
+        status: `${app.status} (${release.label})`,
+        links: app.links.map((l) => (l.label === 'Download from GitHub' ? { ...l, href: release.url } : l)),
+      };
+    })
+  );
+}
