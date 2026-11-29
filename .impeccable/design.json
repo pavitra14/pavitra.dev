@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T17:18:56+00:00",
+  "title": "Design System: pavitra.dev",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Vermilion Ink",
+        "canonical": "#b23a17",
+        "tonalRamp": ["#15130f", "#421e11", "#6f2914", "#9c3416", "#bb5333", "#ce846c", "#e1b5a4", "#f4e6dd"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f6f2e9",
+        "tonalRamp": ["#15130f", "#55534d", "#96928c", "#d6d2ca", "#f7f3ea", "#f8f5ed", "#f9f6ef", "#faf8f2"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Cream Surface",
+        "canonical": "#fbf9f3",
+        "tonalRamp": ["#15130f", "#575550", "#989691", "#dad8d2", "#fbf9f3", "#fbf9f3", "#fbf9f3", "#fbf9f3"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Printer's Ink",
+        "canonical": "#1b1812",
+        "tonalRamp": ["#15130f", "#171410", "#181611", "#1a1712", "#38352f", "#716f69", "#aba9a3", "#e5e2dc"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#625b4e",
+        "tonalRamp": ["#15130f", "#2b2821", "#413c33", "#575145", "#766f63", "#9d988e", "#c4c1b8", "#ece9e2"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dcd5c4",
+        "tonalRamp": ["#15130f", "#4e4a43", "#878276", "#c0b9aa", "#e0daca", "#e8e3d6", "#f0ece2", "#f8f5ee"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and the home headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Post titles, card names, tag rows."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Blog posts, capped at 68ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "UI text and descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dates, tags, nav, metadata. Sentence case, untracked."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "150ms ease",
+        "purpose": "Color, opacity and press feedback."
+      },
+      {
+        "name": "lift",
+        "value": "200ms, translateY(-2px)",
+        "purpose": "Linked cards on hover."
+      },
+      {
+        "name": "underline-draw",
+        "value": "220ms cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Text links draw their underline on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled pill for the one main action on a surface.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">See my apps <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 5l7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--ink,#1b1812);color:var(--paper,#f6f2e9);padding:12px 20px;border-radius:9999px;font:500 14px/1.4 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;transition:transform 150ms,opacity 150ms}.ds-btn-primary:hover{opacity:.85}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent,#b23a17);outline-offset:3px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "link-draw",
+      "description": "Quiet action whose underline draws in on hover.",
+      "html": "<a class=\"ds-link\" href=\"#\">Read the blog</a>",
+      "css": ".ds-link{color:var(--ink,#1b1812);font:500 14px/1.4 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size 220ms cubic-bezier(.2,0,0,1)}.ds-link:hover{background-size:100% 1px}.ds-link:focus-visible{outline:2px solid var(--accent,#b23a17);outline-offset:3px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Pill field for filtering posts.",
+      "html": "<input class=\"ds-input-search\" type=\"search\" placeholder=\"Search articles\" aria-label=\"Search articles\">",
+      "css": ".ds-input-search{width:240px;background:var(--surface,#fbf9f3);color:var(--ink,#1b1812);border:1px solid var(--rule,#dcd5c4);border-radius:9999px;padding:10px 16px;font:400 14px 'Hanken Grotesk',system-ui,sans-serif}.ds-input-search::placeholder{color:var(--muted,#625b4e)}.ds-input-search:focus{outline:2px solid var(--accent,#b23a17);outline-offset:2px;border-color:var(--ink,#1b1812)}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Wordmark left, quiet links right, hairline beneath.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">Pavitra Behre</a><nav><a href=\"#\">Apps</a><a href=\"#\" class=\"on\">Blog</a><a href=\"#\">Resume</a></nav></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--rule,#dcd5c4)}.ds-nav-mark{font:500 20px/1.2 Newsreader,Georgia,serif;letter-spacing:-.01em;color:var(--ink,#1b1812);text-decoration:none}.ds-nav nav{display:flex;gap:24px}.ds-nav nav a{font:400 15px 'Hanken Grotesk',system-ui,sans-serif;color:var(--muted,#625b4e);text-decoration:none;padding:4px 0}.ds-nav nav a:hover{color:var(--ink,#1b1812)}.ds-nav nav a.on{color:var(--ink,#1b1812);font-weight:500}.ds-nav a:focus-visible{outline:2px solid var(--accent,#b23a17);outline-offset:3px}"
+    },
+    {
+      "name": "Home App Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Linked card with a screenshot slot, platform line, name and tagline.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-img\"></div><div class=\"ds-card-body\"><p>Android 7+, free</p><h3>Engram</h3><p class=\"m\">A second brain that stays on your phone.</p></div></a>",
+      "css": ".ds-card{display:block;width:320px;background:var(--surface,#fbf9f3);border:1px solid var(--rule,#dcd5c4);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink,#1b1812);transition:transform 200ms,border-color 200ms}.ds-card:hover{transform:translateY(-2px);border-color:var(--ink,#1b1812)}.ds-card-img{aspect-ratio:16/10;background:var(--paper,#f6f2e9);border-bottom:1px solid var(--rule,#dcd5c4)}.ds-card-body{padding:24px}.ds-card-body p{margin:0;font:400 14px 'Hanken Grotesk',system-ui,sans-serif;color:var(--muted,#625b4e)}.ds-card-body h3{margin:4px 0 0;font:500 30px/1.2 Newsreader,Georgia,serif;letter-spacing:-.02em}.ds-card-body p.m{margin-top:8px;font-size:16px;line-height:1.6}"
+    },
+    {
+      "name": "Post Row",
+      "kind": "custom",
+      "refersTo": "post-row",
+      "description": "Blog list row: date, serif title, summary, tags.",
+      "html": "<article class=\"ds-row\"><time>November 17, 2026</time><div><h3><a href=\"#\">I kept losing my best ideas to my own phone</a></h3><p>Why I built Engram, a free, local-first second brain for Android.</p><span>Engram</span><span>Android</span></div></article>",
+      "css": ".ds-row{display:grid;grid-template-columns:140px 1fr;gap:32px;padding:32px 0;border-top:1px solid var(--rule,#dcd5c4);border-bottom:1px solid var(--rule,#dcd5c4);color:var(--ink,#1b1812)}.ds-row time{font:400 14px 'Hanken Grotesk',system-ui,sans-serif;color:var(--muted,#625b4e);padding-top:8px}.ds-row h3{margin:0;font:500 28px/1.3 Newsreader,Georgia,serif;letter-spacing:-.02em}.ds-row h3 a{color:inherit;text-decoration:none;transition:color 150ms}.ds-row:hover h3 a{color:var(--accent,#b23a17)}.ds-row p{margin:8px 0 0;font:400 16px/1.6 'Hanken Grotesk',system-ui,sans-serif;color:var(--muted,#625b4e)}.ds-row span{display:inline-block;margin:12px 16px 0 0;font:400 14px 'Hanken Grotesk',system-ui,sans-serif;color:var(--muted,#625b4e)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Printed Page",
+    "overview": "A personal site that behaves like a well-set magazine column. Warm paper, dark ink, one vermilion accent, and a serif that does most of the talking. Reading is the main job, so the page stays quiet.",
+    "keyCharacteristics": [
+      "Serif display and prose (Newsreader), clean sans for UI and labels (Hanken Grotesk)",
+      "Warm neutrals with a single accent used sparingly",
+      "Hairline rules and space instead of nested boxes",
+      "Real product screenshots as the only imagery",
+      "Light and dark themes defined by the same token names"
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "The accent covers well under 5% of any screen. If something needs emphasis and isn't interactive, use weight or size.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Neutral Rule",
+        "body": "No pure black or white. Every neutral leans warm; the page is never #fff.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence-Case Rule",
+        "body": "No uppercase, no letter-spacing, no small caps on labels. A label is the body face, one size down.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Italic Rule",
+        "body": "Italics belong to prose emphasis. Never one italic word inside a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "No box-shadow anywhere. If a surface needs separation, give it the surface tone and a hairline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use only the tokens above; every color and font goes through a CSS variable declared on `:root`.",
+      "Do keep the accent for interaction and focus (#b23a17 light, #f0875c dark).",
+      "Do show real screenshots for the apps, and state only facts that appear in the blog posts.",
+      "Do keep labels in sentence case, 14px, muted.",
+      "Do animate only `transform`, `opacity`, `background-size` and color, in 150ms to 220ms, and respect `prefers-reduced-motion`.",
+      "Do give every control a visible `:focus-visible` ring and a 44px minimum touch target."
+    ],
+    "donts": [
+      "Don't add gradients, glows, blur, glassmorphism, background blobs or tilted decoration.",
+      "Don't use `transition: all`, or animate width, height, top or left.",
+      "Don't put a card inside a card, or use box-shadow.",
+      "Don't use uppercase, tracked labels, middle-dot meta strings, or emoji as icons.",
+      "Don't invent metrics, reviews, logos or download counts for the apps.",
+      "Don't use pure #000 or #fff for surfaces or text."
+    ]
+  }
+}
