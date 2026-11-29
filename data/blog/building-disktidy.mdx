@@ -1,0 +1,122 @@
+---
+title: 'OmniDiskSweeper tells you where the space went. I wanted it to tell me what to do, so I built DiskTidy'
+date: '2026-11-29'
+summary: 'DiskTidy is a free, open-source Mac menu bar app that shows where your disk space went and ranks what is safe to clear. Why I built it, how it stays safe, and the exact commands to build it yourself.'
+tags: ['DiskTidy', 'macOS', 'Swift', 'side project', 'open source']
+images: ['/static/images/blogs/disktidy/cleanup.jpg']
+draft: false
+---
+
+Quick quiz: how much of your Mac's storage is "System Data"?
+
+Yeah. Me neither. Apple doesn't say, and most disk tools don't either.
+
+_Note: this is part launch post, part build log. If you only want the install commands, [jump straight to them](#build-it-yourself)._
+
+### The itch
+
+I started with a small ask: _an app that scans my Mac's disk usage and tells me which commands to run to clear it, every week._
+
+Then I looked at what already exists. OmniDiskSweeper and DaisyDisk are great at showing you _where_ the space went. They give you the map and leave the judgement to you. The all-in-one cleaner apps go the other way: they tell you what to delete, but you have to trust them.
+
+I wanted the middle. A fast map of every folder, and a ranked list of things I could clear, each with the **exact command** and an honest label for how risky it is. So I built that. It's called DiskTidy.
+
+### What it does
+
+![DiskTidy's Cleanup screen: a storage bar for the whole disk and a ranked list of things you can clear](/static/images/blogs/disktidy/cleanup.jpg)
+
+**It tells you what's safe.** DiskTidy knows 39 usual suspects: Xcode and Homebrew caches, npm and Gradle, Docker, Ollama models, `node_modules` in projects you haven't touched for two months, old installers, apps you never open. Each one is labelled **Safe** (rebuilds by itself), **Review** (look first) or **Careful** (can delete something you want). The top few safe ones sit under "Start here", and the storage bar at the top lights up the slice of whatever you're looking at.
+
+**It shows every folder by size.** Measure your home folder, the whole disk or any drive. A 21 GB home folder took 1.4 seconds on my Mac, and the whole disk (524,716 files) took 4.5. Drill into anything, reveal it in Finder, or move it to the Trash.
+
+![The Explorer: every folder listed largest first, with a bar, a percentage and a size](/static/images/blogs/disktidy/explorer.jpg)
+
+The treemap draws the same scan as tiles, if you think better in pictures.
+
+![The treemap: the same folders drawn as tiles whose area matches their size](/static/images/blogs/disktidy/treemap.jpg)
+
+**It notices what's growing.** It compares your home folder between scans and shows which folders grew, so you find out about a growing model cache before your disk does.
+
+**It checks in once a week.** From the menu bar, and only speaks up when there's a lot to clear or the disk is getting full. There's also a duplicate finder, a large-files view and a breakdown of what lives in "System Data".
+
+![The menu bar popover: how much can be cleared and the top three suggestions](/static/images/blogs/disktidy/menu-bar.jpg)
+
+### The part I care about most: it's hard to hurt yourself
+
+A disk tool that removes files has exactly one way to ruin your day, so most of the effort went into not doing that.
+
+1. **It suggests, you decide.** It never deletes on its own. You read the command, then copy it, run it in Terminal, or move the listed files to the Trash.
+2. **Trash first, with Undo.** Anything it removes for you goes to the Trash, and the app can put it back.
+3. **One safety check for everything.** Every removal passes through it. It refuses system folders, your home folder, the top-level folders in `~/Library`, credentials, iCloud-synced data and Apple's own apps.
+4. **Honest numbers.** Folders macOS won't let it read are reported as skipped. They're never counted as empty, because a confident zero is worse than "I couldn't look".
+5. **Local only.** No network calls, no accounts, no analytics.
+
+### Bugs I'm glad I found by actually checking
+
+Building it taught me that "it looks right in a screenshot" is a very low bar. A few I'd have shipped otherwise:
+
+- **Fake growth.** My first "what grew" view compared any two scans. A review pointed out that granting Full Disk Access between two of them would make Mail "grow" by gigabytes overnight, and a test proved it before any real scan could. Now only scans of the same kind are compared, and anything skipped in either one is left out.
+- **The Dock icon that wouldn't leave.** Open the window, close it, and the Dock icon stayed forever. I only noticed because I wrote a tiny self-check that opens and closes the window and asks macOS what kind of app it is.
+- **Labels you couldn't read.** The Safe, Review and Careful words failed contrast in light mode, about 2.7 to 1 where text needs 4.5. They carry the whole risk story, so I measured them and fixed them.
+- **A test that lied.** My cancel test passed everywhere except GitHub's runner, where a shared timer got starved by other tests. The code was fine. The test was measuring the scheduler.
+
+### Why there's no download yet
+
+A downloadable Mac app has to be signed and notarized, and that needs Apple's paid developer account, which is $99 a year. I don't have one yet, so there's no download. The good news is that an app you build yourself isn't blocked by Gatekeeper, and building it takes a minute or two.
+
+### Build it yourself
+
+You need **macOS 15 or later** and Apple's **command line tools**. You don't need the full Xcode app.
+
+```bash
+xcode-select --install     # skip if you already have the command line tools
+git clone https://github.com/pavitra14/DiskTidy.git
+cd DiskTidy && ./build.sh && open DiskTidy.app
+```
+
+DiskTidy shows up in your menu bar. Click it, then press **Scan now**.
+
+Keep it:
+
+```bash
+mv DiskTidy.app /Applications/
+```
+
+Then switch on **Open DiskTidy at login** in Settings. To update it later, quit the running copy and run this from the folder you cloned, which rebuilds and replaces the copy in Applications:
+
+```bash
+cd DiskTidy && git pull && ./build.sh && rm -rf /Applications/DiskTidy.app && mv DiskTidy.app /Applications/
+```
+
+To remove it completely:
+
+```bash
+rm -rf /Applications/DiskTidy.app ~/Library/Application\ Support/DiskTidy
+defaults delete dev.pavitra.DiskTidy
+```
+
+A few things worth knowing:
+
+- **Full Disk Access is optional.** Without it, Mail, Messages and other apps' data are skipped and reported. Because you build the app yourself, macOS ties that permission to this exact build, so rebuilding may ask you to grant it again.
+- **Copying a built app to another Mac?** macOS may block it. Open System Settings, then Privacy & Security, and choose Open Anyway, or run `xattr -dr com.apple.quarantine DiskTidy.app`.
+- **It asks for permission only when you use a feature:** to control Terminal (Run in Terminal), Finder (trashing a root-owned app) and to send notifications.
+
+There's a command line tool too, bundled inside the app. It does the same things and every command takes `--json`:
+
+```bash
+/Applications/DiskTidy.app/Contents/MacOS/disktidy-cli scan
+/Applications/DiskTidy.app/Contents/MacOS/disktidy-cli explore home --top 15
+```
+
+(From the folder you cloned, before moving the app, it's `DiskTidy.app/Contents/MacOS/disktidy-cli`.)
+
+### What's next
+
+Signing and notarization, once I have the developer account. After that, a proper download and probably a Homebrew cask. The cleanups are plain JSON files, so if you know a space hog I've missed, adding it is a pull request and no Swift.
+
+- Website: [pavitra14.github.io/DiskTidy](https://pavitra14.github.io/DiskTidy/)
+- Source: [github.com/pavitra14/DiskTidy](https://github.com/pavitra14/DiskTidy)
+- Found a bug? [Open an issue](https://github.com/pavitra14/DiskTidy/issues/new). Every report helps.
+- Know a space hog it's missing? [Here's how to add one](https://github.com/pavitra14/DiskTidy/blob/main/docs/RULES.md).
+
+If your disk has ever answered "it's full" without saying why, give it a try. And if it finds something embarrassing in your Downloads folder, that's between you and the Trash.
