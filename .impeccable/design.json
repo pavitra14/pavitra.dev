@@ -65,6 +65,10 @@
       "label": {
         "displayName": "Label",
         "purpose": "Dates, tags, nav, metadata. Sentence case, untracked."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Inline code and code blocks in posts; system monospace stack."
       }
     },
     "shadows": [],

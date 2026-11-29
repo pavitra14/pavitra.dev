@@ -138,6 +138,7 @@ A restrained palette: tinted neutrals do the work, the accent appears only on in
 
 **Display Font:** Newsreader (with Iowan Old Style, Georgia, serif)
 **Body Font:** Hanken Grotesk (with ui-sans-serif, system-ui, sans-serif)
+**Code Font:** the system monospace stack (ui-monospace, SF Mono, Menlo), never loaded from the network
 
 **Character:** A bookish serif for anything read at length, paired with a plain grotesque for the interface. Both load as variable fonts, so there is no weight list to maintain.
 
@@ -148,6 +149,7 @@ A restrained palette: tinted neutrals do the work, the accent appears only on in
 - **Title** (500, 1.5rem to 1.875rem, 1.3): Post titles in lists, card names, 404 and tag rows.
 - **Prose** (400, 1.1875rem, 1.7): Blog posts, in Newsreader, capped at 68ch. Post h2 is 1.875rem, h3 1.5rem.
 - **Body** (400, 1rem, 1.625): UI text and descriptions in Hanken Grotesk, muted unless it is the main message.
+- **Code** (500 inline at 0.85em, 0.875rem in blocks, 1.6): Inline code and code blocks inside posts only.
 - **Label** (400, 0.875rem): Dates, tags, nav, metadata. Sentence case, untracked, muted.
 
 ### Named Rules
