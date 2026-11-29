@@ -71,21 +71,15 @@ You need **macOS 15 or later** and Apple's **command line tools**. You don't nee
 ```bash
 xcode-select --install     # skip if you already have the command line tools
 git clone https://github.com/pavitra14/DiskTidy.git
-cd DiskTidy && ./build.sh && open DiskTidy.app
+cd DiskTidy && ./install.sh
 ```
 
-DiskTidy shows up in your menu bar. Click it, then press **Scan now**.
+The script builds the app, copies it to Applications and opens it. DiskTidy shows up in your menu bar. Click it, then press **Scan now**.
 
-Keep it:
-
-```bash
-mv DiskTidy.app /Applications/
-```
-
-Then switch on **Open DiskTidy at login** in Settings. To update it later, quit the running copy and run this from the folder you cloned, which rebuilds and replaces the copy in Applications:
+Switch on **Open DiskTidy at login** in Settings to keep it running. To update it later, run this from the folder you cloned. It rebuilds, quits the running copy and replaces the one in Applications:
 
 ```bash
-cd DiskTidy && git pull && ./build.sh && rm -rf /Applications/DiskTidy.app && mv DiskTidy.app /Applications/
+cd DiskTidy && git pull && ./install.sh
 ```
 
 To remove it completely:
