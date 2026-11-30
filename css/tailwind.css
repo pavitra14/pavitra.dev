@@ -243,9 +243,4 @@ input:-webkit-autofill:focus {
   body {
     background: var(--paper);
   }
-
-  .resume section,
-  .resume article {
-    break-inside: avoid-page;
-  }
 }

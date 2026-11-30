@@ -97,7 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               Skip to content
             </a>
             <Header />
-            <main id="main" className="mt-12 mb-auto md:mt-16">
+            <main id="main" className="mt-12 mb-auto md:mt-16 print:m-0">
               {children}
             </main>
             <Footer />

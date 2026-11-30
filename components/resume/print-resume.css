@@ -1,0 +1,255 @@
+/*
+ * Print-only résumé: a faithful port of the owner's A4 résumé HTML.
+ * Colours and sizes are literal on purpose; this must match the PDF exactly.
+ * Everything is scoped under .print-resume so it cannot touch the rest of the site.
+ */
+
+@page resume {
+  size: A4;
+  margin: 0;
+}
+
+.print-resume {
+  display: none;
+  page: resume;
+  --pr-accent: #dc3522;
+  --pr-text: #333;
+  --pr-muted: #7a7a7a;
+  --pr-rule: #6b6b6b;
+  font-family: var(--font-source-sans), 'Source Sans Pro', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.28;
+  color: var(--pr-text);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  .print-resume {
+    display: block;
+  }
+
+  .print-resume .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 13mm 17mm 0 17mm;
+    background: #fff;
+    overflow: hidden;
+    box-sizing: border-box;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-resume .page:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
+.print-resume header {
+  text-align: center;
+}
+
+.print-resume .name {
+  font-family: var(--font-roboto), 'Source Sans 3', sans-serif;
+  font-size: 27pt;
+  line-height: 1.1;
+  color: #555;
+  letter-spacing: 0.2px;
+}
+.print-resume .name .first {
+  font-weight: 300;
+}
+.print-resume .name .last {
+  font-weight: 700;
+  color: #222;
+}
+.print-resume .title {
+  margin-top: 3px;
+  font-size: 6.6pt;
+  font-variant: small-caps;
+  font-feature-settings: 'smcp' 1;
+  letter-spacing: 0.7px;
+  font-weight: 600;
+  color: var(--pr-accent);
+  text-transform: lowercase;
+}
+.print-resume .title .dot {
+  margin: 0 5px;
+}
+.print-resume .where {
+  margin-top: 4px;
+  font-size: 8pt;
+  color: var(--pr-muted);
+}
+.print-resume .contact {
+  margin-top: 5px;
+  font-family: var(--font-roboto), 'Source Sans 3', sans-serif;
+  font-size: 6.9pt;
+  color: #444;
+}
+.print-resume .contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.print-resume .contact .sep {
+  margin: 0 8px;
+  color: #999;
+}
+.print-resume .contact svg {
+  width: 7.5px;
+  height: 7.5px;
+  fill: #444;
+}
+.print-resume .quote {
+  margin-top: 14px;
+  font-style: italic;
+  font-size: 8.3pt;
+  color: #333;
+}
+
+.print-resume h2 {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 17px 0 5px 0;
+  font-size: 14.5pt;
+  font-weight: 700;
+  color: #222;
+  line-height: 1;
+}
+.print-resume h2::after {
+  content: '';
+  flex: 1;
+  height: 0;
+  border-bottom: 0.8pt solid var(--pr-rule);
+  margin-top: 10px;
+}
+.print-resume .summary {
+  margin: 1em 0;
+  text-align: justify;
+  hyphens: auto;
+  font-size: 8.7pt;
+  line-height: 1.3;
+}
+
+.print-resume .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.print-resume .org {
+  font-weight: 700;
+  font-size: 9.6pt;
+  color: #222;
+}
+.print-resume .org em {
+  font-weight: 700;
+}
+.print-resume .loc {
+  font-style: italic;
+  color: var(--pr-accent);
+  font-size: 8.3pt;
+  opacity: 0.9;
+}
+.print-resume .role {
+  font-size: 7.4pt;
+  font-variant: small-caps;
+  font-feature-settings: 'smcp' 1;
+  letter-spacing: 0.35px;
+  font-weight: 700;
+  color: #333;
+  text-transform: lowercase;
+}
+.print-resume .role .team {
+  font-variant: normal;
+  text-transform: none;
+  font-weight: 400;
+  font-size: 7.4pt;
+  letter-spacing: 0;
+}
+.print-resume .role .team i {
+  font-style: italic;
+}
+.print-resume .date {
+  font-style: italic;
+  color: var(--pr-muted);
+  font-size: 7.4pt;
+}
+.print-resume .entry {
+  margin-bottom: 9px;
+}
+.print-resume .sub {
+  margin-top: 3px;
+}
+
+.print-resume ul {
+  margin: 2px 0 0 0;
+  padding: 0 0 0 11px;
+  list-style: none;
+}
+.print-resume li {
+  position: relative;
+  margin: 0 0 1px 0;
+  text-align: justify;
+  hyphens: auto;
+  font-size: 8.5pt;
+  line-height: 1.27;
+}
+.print-resume li::before {
+  content: '•';
+  position: absolute;
+  left: -9px;
+  top: 0;
+  color: #555;
+}
+
+.print-resume .skills {
+  display: grid;
+  grid-template-columns: 138px 1fr;
+  row-gap: 1.5px;
+  font-size: 8.5pt;
+}
+.print-resume .skills dt {
+  font-weight: 700;
+  color: #222;
+  white-space: nowrap;
+}
+.print-resume .skills dd {
+  margin: 0;
+  color: #444;
+}
+
+.print-resume .edu .org {
+  font-size: 9.6pt;
+}
+.print-resume .edu .role {
+  margin-bottom: 8px;
+  display: block;
+}
+
+.print-resume footer {
+  position: absolute;
+  left: 17mm;
+  right: 17mm;
+  bottom: 10mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 6.2pt;
+  font-variant: small-caps;
+  font-feature-settings: 'smcp' 1;
+  text-transform: lowercase;
+  letter-spacing: 0.4px;
+  color: #888;
+}
+.print-resume footer .mid {
+  color: #666;
+}
+.print-resume footer .mid b {
+  font-weight: 400;
+  color: #444;
+}

@@ -37,6 +37,18 @@ export interface ResumeActivity {
   bullets: string[];
 }
 
+/** Details used only by the print layout, which mirrors the PDF exactly. */
+export const printOnly = {
+  title: 'Computer Science · Software Engineer',
+  phone: '(+91) 9424995580',
+  email: 'Pavitra.Behre@gmail.com',
+  projects: [
+    { kind: 'Android App', loc: 'pavitra.dev' },
+    { kind: 'macOS Menu Bar App', loc: 'Open Source' },
+  ],
+  educationLocation: 'Jabalpur, MP, India - 482003',
+};
+
 export const resumeFile = '/static/Pavitra_Behre_Resume.pdf';
 
 export const resume = {
