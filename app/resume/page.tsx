@@ -53,7 +53,6 @@ export default function ResumePage() {
     { label: 'pavitra.dev', href: siteMetadata.siteUrl },
     { label: 'GitHub', href: siteMetadata.github },
     { label: 'LinkedIn', href: siteMetadata.linkedin },
-    { label: siteMetadata.email, href: `mailto:${siteMetadata.email}` },
   ];
 
   return (

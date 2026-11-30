@@ -58,7 +58,10 @@ export default function PrintResume({ fontClassName }: { fontClassName: string }
             <span className="sep">|</span>
             <span>
               <Icon d={icons.mail} />
-              {printOnly.email}
+              {/* Stored reversed and flipped back by CSS, so the HTML never holds a readable address for scrapers. */}
+              <span style={{ unicodeBidi: 'bidi-override', direction: 'rtl' }}>
+                {[...printOnly.email].reverse().join('')}
+              </span>
             </span>
             <span className="sep">|</span>
             <span>
