@@ -78,13 +78,12 @@ export default function ResumePage() {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 print:hidden">
             <a
               href={resumeFile}
-              download
+              download="Pavitra_Behre_Resume.pdf"
               className="bg-ink text-paper inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-[transform,opacity] duration-150 hover:opacity-85 active:translate-y-px"
             >
               <span data-umami-event="resume-download">Download PDF</span>
               <Download size={16} strokeWidth={1.75} aria-hidden />
             </a>
-            <span className="text-muted text-sm">Two pages, ready to print or attach.</span>
           </div>
           <p className="font-display text-muted mt-10 text-xl leading-snug italic">“{resume.quote}”</p>
         </header>

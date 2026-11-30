@@ -49,7 +49,8 @@ export const printOnly = {
   educationLocation: 'Jabalpur, MP, India - 482003',
 };
 
-export const resumeFile = '/static/Pavitra_Behre_Resume.pdf';
+/** The downloadable PDF is generated from this file by app/resume.pdf/route.tsx. */
+export const resumeFile = '/resume.pdf';
 
 export const resume = {
   name: 'Pavitra Behre',

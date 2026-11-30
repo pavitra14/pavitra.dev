@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sf mono",
+        "createdAt": "2026-11-30T12:56:06.079Z",
+        "reason": "System monospace stack for code, documented in DESIGN.md as the code type role (decided by Claude when writing DESIGN.md; not user confirmed)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sourcesans",
+        "createdAt": "2026-11-30T13:03:44.639Z",
+        "reason": "Résumé PDF document fonts (Roboto and Source Sans 3 mirror the owner's PDF), separate from the site type system; decided by Claude, not user confirmed"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "roboto",
+        "createdAt": "2026-11-30T13:03:44.653Z",
+        "reason": "Résumé PDF document fonts (Roboto and Source Sans 3 mirror the owner's PDF), separate from the site type system; decided by Claude, not user confirmed"
+      }
+    ]
+  }
+}
