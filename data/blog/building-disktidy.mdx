@@ -60,39 +60,41 @@ Building it taught me that "it looks right in a screenshot" is a very low bar. A
 - **Labels you couldn't read.** The Safe, Review and Careful words failed contrast in light mode, about 2.7 to 1 where text needs 4.5. They carry the whole risk story, so I measured them and fixed them.
 - **A test that lied.** My cancel test passed everywhere except GitHub's runner, where a shared timer got starved by other tests. The code was fine. The test was measuring the scheduler.
 
-### Why there's no download yet
+### Install it
 
-A downloadable Mac app has to be signed and notarized, and that needs Apple's paid developer account, which is $99 a year. I don't have one yet, so there's no download. The good news is that an app you build yourself isn't blocked by Gatekeeper, and building it takes a minute or two.
-
-### Build it yourself
-
-You need **macOS 15 or later** and Apple's **command line tools**. You don't need the full Xcode app.
+You need **macOS 15 or later**, on Apple Silicon or Intel. You don't need Xcode.
 
 ```bash
-xcode-select --install     # skip if you already have the command line tools
+brew install --cask pavitra14/tap/disktidy
+```
+
+DiskTidy goes into Applications, so Spotlight finds it, and `disktidy-cli` lands on your PATH. Open it and it shows up in your menu bar. Click it, then press **Scan now**.
+
+Switch on **Open DiskTidy at login** in Settings to keep it running. To update or remove it:
+
+```bash
+brew upgrade --cask disktidy
+brew uninstall --cask --zap disktidy
+```
+
+### About the trust
+
+DiskTidy isn't signed or notarized yet. That needs Apple's paid developer account, which is $99 a year, and I don't have one. Normally macOS would block an app like that on first launch, so the Homebrew install clears the download quarantine flag from `DiskTidy.app` and nothing else. That means Gatekeeper's first-launch check doesn't run for it, and you're trusting my repository instead of Apple's scan.
+
+Homebrew checks the download's sha256 before installing, and the zip is built from the tagged source by GitHub Actions. You can prove that with `gh attestation verify DiskTidy-<version>.zip --repo pavitra14/DiskTidy`. The details are in the [tap's README](https://github.com/pavitra14/homebrew-tap#security). Once I have the account, the quarantine step goes away.
+
+### Build it from source
+
+```bash
 git clone https://github.com/pavitra14/DiskTidy.git
 cd DiskTidy && ./install.sh
 ```
 
-The script builds the app, copies it to Applications and opens it. DiskTidy shows up in your menu bar. Click it, then press **Scan now**.
-
-Switch on **Open DiskTidy at login** in Settings to keep it running. To update it later, run this from the folder you cloned. It rebuilds, quits the running copy and replaces the one in Applications:
-
-```bash
-cd DiskTidy && git pull && ./install.sh
-```
-
-To remove it completely:
-
-```bash
-rm -rf /Applications/DiskTidy.app ~/Library/Application\ Support/DiskTidy
-defaults delete dev.pavitra.DiskTidy
-```
+On macOS 26 and earlier, Apple's command line tools are enough (`xcode-select --install`). On macOS 27, SwiftUI's macros aren't in the command line tools, so you need the full Xcode app. An app you build yourself isn't quarantined, so nothing is bypassed.
 
 A few things worth knowing:
 
-- **Full Disk Access is optional.** Without it, Mail, Messages and other apps' data are skipped and reported. Because you build the app yourself, macOS ties that permission to this exact build, so rebuilding may ask you to grant it again.
-- **Copying a built app to another Mac?** macOS may block it. Open System Settings, then Privacy & Security, and choose Open Anyway, or run `xattr -dr com.apple.quarantine DiskTidy.app`.
+- **Full Disk Access is optional.** Without it, Mail, Messages and other apps' data are skipped and reported. macOS ties that permission to the exact build, so each update may ask you to grant it again.
 - **It asks for permission only when you use a feature:** to control Terminal (Run in Terminal), Finder (trashing a root-owned app) and to send notifications.
 
 There's a command line tool too, bundled inside the app. It does the same things and every command takes `--json`:
