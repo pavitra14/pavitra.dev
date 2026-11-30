@@ -15,7 +15,7 @@ const Header = () => {
   const pathname = usePathname();
 
   return (
-    <header className="border-rule relative flex items-center justify-between border-b py-5">
+    <header className="border-rule relative flex items-center justify-between border-b py-5 print:hidden">
       <Link
         href="/"
         aria-label={`${siteMetadata.fullName}, home`}

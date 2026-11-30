@@ -11,7 +11,7 @@ const links = [
 
 export default function Footer() {
   return (
-    <footer className="border-rule text-muted mt-24 flex flex-col gap-6 border-t py-8 text-sm md:flex-row md:items-center md:justify-between">
+    <footer className="border-rule text-muted mt-24 flex flex-col gap-6 border-t py-8 text-sm md:flex-row md:items-center md:justify-between print:hidden">
       <p>
         © {new Date().getFullYear()} {siteMetadata.fullName}. Built with Next.js and Tailwind.{' '}
         <Link href={siteMetadata.siteRepo} className="link-draw text-ink">

@@ -227,3 +227,25 @@ input:-webkit-autofill:focus {
   font-family: var(--font-ui);
   font-size: 0.9375rem;
 }
+
+/* ---------- Print: a clean paper copy of any page, always on white ---------- */
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    --paper: #fbf9f3;
+    --surface: #fbf9f3;
+    --ink: #1b1812;
+    --muted: #4a443a;
+    --rule: #cfc8b6;
+    --accent: #8f2d10;
+  }
+
+  body {
+    background: var(--paper);
+  }
+
+  .resume section,
+  .resume article {
+    break-inside: avoid-page;
+  }
+}

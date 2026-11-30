@@ -77,6 +77,10 @@ module.exports = () => {
       ],
       unoptimized,
     },
+    async redirects() {
+      // The old résumé PDF address now lands on the résumé page.
+      return [{ source: '/static/Resume_2025.pdf', destination: '/resume', permanent: true }];
+    },
     async headers() {
       return [
         {
