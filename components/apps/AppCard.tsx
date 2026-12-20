@@ -58,9 +58,11 @@ const AppCard = ({ app, index, priority = false }: { app: AppEntry; index: numbe
                 <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden />
               </Link>
             )}
-            <Link href={app.story.href} className="link-draw py-2 text-sm font-medium">
-              <span data-umami-event={`app-${app.slug}-story`}>{app.story.label}</span>
-            </Link>
+            {app.story && (
+              <Link href={app.story.href} className="link-draw py-2 text-sm font-medium">
+                <span data-umami-event={`app-${app.slug}-story`}>{app.story.label}</span>
+              </Link>
+            )}
           </div>
 
           <ul className="text-muted mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm">

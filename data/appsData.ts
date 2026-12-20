@@ -25,7 +25,8 @@ export interface AppEntry {
   highlights: string[];
   images: AppImage[];
   links: AppLink[];
-  story: { href: string; label: string };
+  /** Optional link to a post about the app. */
+  story?: { href: string; label: string };
 }
 
 const apps: AppEntry[] = [
@@ -102,6 +103,40 @@ const apps: AppEntry[] = [
       { label: 'Add a cleanup rule', href: 'https://github.com/pavitra14/DiskTidy/blob/main/docs/RULES.md' },
     ],
     story: { href: '/blog/building-disktidy', label: 'Read how I built it' },
+  },
+  {
+    slug: 'invoiceninja-mcp',
+    name: 'Invoice Ninja MCP',
+    tagline: 'Run your freelance books by talking to Claude.',
+    platform: 'Self-hosted, Docker',
+    // The status shows the newest GitHub release once one is published.
+    status: 'Open source',
+    releaseRepo: 'pavitra14/invoiceninja-mcp',
+    price: 'Free',
+    overview:
+      'An MCP server that connects Claude, or any MCP client, to your own Invoice Ninja. I built it to keep track of my freelance clients, projects, iterations, quotes, invoices and payments from a chat. It runs as one small container next to Invoice Ninja and signs Claude in through its own page, so the API token stays on your server.',
+    highlights: [
+      '47 tools: clients, projects, iterations, quotes, invoices and payments, plus any of 35 Invoice Ninja record types',
+      'Built-in OAuth sign-in, a read-only mode and a switch to turn off any tool',
+      'Tools that email a client or move money are marked, and creating a quote or invoice never sends it',
+    ],
+    images: [
+      {
+        src: '/static/images/apps/invoiceninja-mcp/connect.jpg',
+        alt: 'Invoice Ninja MCP sign-in page asking for the MCP password before Claude can manage clients, quotes and invoices',
+        width: 1386,
+        height: 866,
+      },
+    ],
+    links: [
+      { label: 'Source on GitHub', href: 'https://github.com/pavitra14/invoiceninja-mcp', primary: true },
+      {
+        label: 'Self-hosting guide',
+        href: 'https://github.com/pavitra14/invoiceninja-mcp/blob/main/docs/self-hosting.md',
+      },
+      { label: 'Tool reference', href: 'https://github.com/pavitra14/invoiceninja-mcp/blob/main/docs/tools.md' },
+      { label: 'Report an issue', href: 'https://github.com/pavitra14/invoiceninja-mcp/issues/new/choose' },
+    ],
   },
 ];
 
