@@ -138,6 +138,35 @@ const apps: AppEntry[] = [
       { label: 'Report an issue', href: 'https://github.com/pavitra14/invoiceninja-mcp/issues/new/choose' },
     ],
   },
+  {
+    slug: 'tap2upi',
+    name: 'Tap2Upi',
+    tagline: 'A UPI pay button for your Linktree or link in bio.',
+    platform: 'Web, any phone',
+    status: 'Open source',
+    price: 'Free',
+    overview:
+      'Linktree only takes https links, so you cannot paste a UPI payment link as a button. Tap2Upi makes one https link to a tiny pay page that opens Google Pay, PhonePe, Paytm or any UPI app with your UPI ID and amount filled in. Everything lives in the link: no account, no server storing your details, no fees.',
+    highlights: [
+      'Android opens the list of UPI apps; iPhone gets a button for each app; computers get a QR code',
+      'A maker page with a live preview, a copy button and a QR code download',
+      'A dependency-free JavaScript module for building UPI links in your own site, MIT licensed',
+    ],
+    images: [
+      {
+        src: '/static/images/apps/tap2upi/pay-page.jpg',
+        alt: 'Tap2Upi pay page on a phone: Asha Rao, asha@okaxis, 250 rupees and a button to pay with a UPI app',
+        width: 1200,
+        height: 630,
+      },
+    ],
+    links: [
+      { label: 'Make your pay link', href: 'https://tap2upi.pavitra.dev', primary: true },
+      { label: 'Source on GitHub', href: 'https://github.com/pavitra14/tap2upi' },
+      { label: 'How it works', href: 'https://github.com/pavitra14/tap2upi/blob/main/docs/how-it-works.md' },
+      { label: 'Report an issue', href: 'https://github.com/pavitra14/tap2upi/issues/new' },
+    ],
+  },
 ];
 
 export default apps;
