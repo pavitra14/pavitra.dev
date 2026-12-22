@@ -149,7 +149,7 @@ const apps: AppEntry[] = [
       'Linktree only takes https links, so you cannot paste a UPI payment link as a button. Tap2Upi makes one https link to a tiny pay page that opens Google Pay, PhonePe, Paytm or any UPI app with your UPI ID and amount filled in. Everything lives in the link: no account, no server storing your details, no fees.',
     highlights: [
       'Android opens the list of UPI apps; iPhone gets a button for each app; computers get a QR code',
-      'A maker page with a live preview, a copy button and a QR code download',
+      'Short links like tap2upi.pavitra.dev/you@bank/250 with nothing stored, tip jars with suggested amounts, and a ready-made website button',
       'A dependency-free JavaScript module for building UPI links in your own site, MIT licensed',
     ],
     images: [
