@@ -5,6 +5,7 @@ import siteMetadata from '@/data/siteMetadata';
 import apps from '@/data/appsData';
 import { Tag, Link } from '@/components/ui';
 import Image from '@/components/ui/Image';
+import AppsCarousel from '@/components/apps/AppsCarousel';
 
 const MAX_DISPLAY = 5;
 
@@ -50,45 +51,7 @@ export default function Home({ posts }) {
       </section>
 
       {/* Apps */}
-      <section aria-labelledby="apps-title" className="mt-24 md:mt-32">
-        <div className="flex items-baseline justify-between gap-6">
-          <h2 id="apps-title" className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
-            Apps I’ve built
-          </h2>
-          <Link href="/apps" className="link-draw text-sm font-medium">
-            <span data-umami-event="home-all-apps">All apps</span>
-          </Link>
-        </div>
-        <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {apps.map((app) => (
-            <li key={app.slug} className="group">
-              <Link
-                href={`/apps#${app.slug}`}
-                className="bg-surface border-rule hover:border-ink block h-full overflow-hidden rounded-xl border transition-[transform,border-color] duration-200 hover:-translate-y-0.5"
-              >
-                <div className="bg-paper border-rule overflow-hidden border-b">
-                  <Image
-                    src={app.images[0].src}
-                    alt=""
-                    width={app.images[0].width}
-                    height={app.images[0].height}
-                    sizes="(min-width: 768px) 480px, 100vw"
-                    className="aspect-[16/10] [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:object-top"
-                    style={{ width: '100%' }}
-                  />
-                </div>
-                <div className="p-6">
-                  <p className="text-muted text-sm">
-                    {app.platform}, {app.price.toLowerCase()}
-                  </p>
-                  <h3 className="font-display mt-1 text-3xl font-medium tracking-tight">{app.name}</h3>
-                  <p className="text-muted mt-2 leading-relaxed">{app.tagline}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <AppsCarousel apps={apps} />
 
       {/* Recent writing */}
       <section aria-labelledby="posts-title" className="mt-24 md:mt-32">
