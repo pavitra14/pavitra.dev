@@ -1,14 +1,11 @@
 {
-  "name": "",
-  "short_name": "",
+  "name": "Pavitra Behre",
+  "short_name": "pavitra.dev",
   "icons": [
-    {
-      "src": "/tennis-racquet.png",
-      "sizes": "96x96",
-      "type": "image/png"
-    }
+    { "src": "/static/favicons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/favicons/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#f6f2e9",
+  "background_color": "#f6f2e9",
   "display": "standalone"
 }
