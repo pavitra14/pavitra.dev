@@ -7,6 +7,7 @@ import siteMetadata from '@/data/siteMetadata';
 import headerNavLinks from '@/data/headerNavLinks';
 
 import Link from '@/components/ui/Link';
+import { LogoMark, LogoWordmark } from '@/components/ui/Logo';
 
 import MobileNav from './MobileNav';
 import ThemeSwitch from './ThemeSwitch';
@@ -16,12 +17,9 @@ const Header = () => {
 
   return (
     <header className="border-rule relative flex items-center justify-between border-b py-5 print:hidden">
-      <Link
-        href="/"
-        aria-label={`${siteMetadata.fullName}, home`}
-        className="font-display text-xl font-medium tracking-tight"
-      >
-        {siteMetadata.fullName}
+      <Link href="/" aria-label={`${siteMetadata.fullName}, home`} className="flex items-center gap-3">
+        <LogoMark className="h-8 w-8 shrink-0" />
+        <LogoWordmark className="h-[1.125rem] w-auto" />
       </Link>
 
       <div className="flex items-center gap-1 sm:gap-6">

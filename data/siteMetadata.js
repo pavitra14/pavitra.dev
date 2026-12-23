@@ -11,7 +11,7 @@ const siteMetadata = {
   siteRepo: 'https://github.com/pavitra14/pavitra.dev',
   siteLogo: '/static/images/avatar.jpg',
   image: '/static/images/avatar.jpg',
-  socialBanner: '/static/images/avatar.jpg',
+  socialBanner: '/static/images/social-banner.png',
   email: 'me@pavitra.dev',
   github: 'https://github.com/pavitra14',
   facebook: '',

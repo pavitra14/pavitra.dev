@@ -76,12 +76,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${FONT_NEWSREADER.variable} ${FONT_HANKEN.variable} scroll-smooth`}
       suppressHydrationWarning
     >
-      <link rel="apple-touch-icon" sizes="76x76" href={`${basePath}/static/favicons/apple-touch-icon.png`} />
-      <link rel="icon" type="image/png" sizes="32x32" href="/static/favicons/dev.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="/static/favicons/dev.png" />
+      <link rel="icon" href={`${basePath}/favicon.ico`} sizes="48x48" />
+      <link rel="icon" type="image/svg+xml" href={`${basePath}/static/favicons/favicon.svg`} />
+      <link rel="icon" type="image/png" sizes="32x32" href={`${basePath}/static/favicons/icon-32.png`} />
+      <link rel="icon" type="image/png" sizes="16x16" href={`${basePath}/static/favicons/icon-16.png`} />
+      <link rel="apple-touch-icon" sizes="180x180" href={`${basePath}/static/favicons/apple-touch-icon.png`} />
       <link rel="manifest" href={`${basePath}/static/favicons/site.webmanifest`} />
-      <link rel="mask-icon" href={`${basePath}/static/favicons/safari-pinned-tab.svg`} color="#5bbad5" />
-      <meta name="msapplication-TileColor" content="#000000" />
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f2e9" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15130f" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
